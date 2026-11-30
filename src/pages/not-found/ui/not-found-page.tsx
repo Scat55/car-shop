@@ -1,4 +1,5 @@
-import { Icon } from '@/shared/components/Icon';
+import { Button } from '@/shared/ui/button';
+import { Icon } from '@/shared/ui/Icon';
 import { useNavigate } from 'react-router';
 
 export function NotFoundPage() {
@@ -23,9 +24,9 @@ export function NotFoundPage() {
         мерж-реквеста или этот эндпоинт пока находится в стадии разработки.
       </p>
 
-      <button onClick={() => navigate('..', { relative: 'path' })}>
-        Вернуться на главную
-      </button>
+      <Button className="mt-6" onClick={() => navigate('/catalog')}>
+        Перейти на главную
+      </Button>
     </div>
   );
 }
