@@ -15,7 +15,11 @@
   --color-ghost: #f5f5f5;
   --color-ghost-hover: #e8e8e8;
   --color-ghost-disabled: #b8b8b8;
+  --color-light-primary: #eff6ff;
+  --color-light-primary-hover: #cae0fe;
 
   --color-light: #fbfbfb;
   --color-dark: #0b0b0b;
+
+  --color-background: #fbfbfb;
 }
