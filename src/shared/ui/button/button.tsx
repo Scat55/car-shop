@@ -10,6 +10,7 @@ const variantClass = {
     'bg-secondary text-light hover:bg-secondary-hover disabled:bg-secondary-disabled',
   ghost: 'bg-ghost text-dark hover:bg-ghost-hover disabled:bg-ghost-disabled',
   light: 'bg-light-primary text-primary hover:bg-light-primary-hover',
+  transparent: 'bg-transparent',
 } as const;
 
 const sizeClass = {
