@@ -10,7 +10,10 @@ export default function CodeStep() {
   };
 
   return (
-    <div className="mx-auto mt-12 flex w-full max-w-85 flex-col gap-4">
+    <form
+      onSubmit={login}
+      className="mx-auto mt-12 flex w-full max-w-85 flex-col gap-4"
+    >
       <h1 className="text-center text-[24px] leading-8 font-bold">
         Проверочный код
       </h1>
@@ -22,7 +25,7 @@ export default function CodeStep() {
         value={code}
         onChange={(event) => setCode(event.target.value)}
       />
-      <Button onClick={login} className="text-[14px]">
+      <Button type="submit" className="text-[14px]">
         Войти
       </Button>
       <Button variant="ghost" onClick={login} className="text-[14px]">
@@ -34,6 +37,6 @@ export default function CodeStep() {
         рамках тестового проекта. Ознакомиться с ним можно на странице с отп
         кодами.
       </span>
-    </div>
+    </form>
   );
 }

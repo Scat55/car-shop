@@ -26,3 +26,4 @@ docs/ui-kit.md
 *.njsproj
 *.sln
 *.sw?
+.env
