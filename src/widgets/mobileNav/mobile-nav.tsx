@@ -22,9 +22,7 @@ export function MobileNav() {
               to={item.path}
               className={({ isActive }) =>
                 `inline-flex w-full flex-col items-center justify-center rounded-full px-2 ${
-                  isActive
-                    ? 'bg-light-primary text-primary'
-                    : 'text-gray'
+                  isActive ? 'bg-light-primary text-primary' : 'text-gray'
                 }`
               }
             >

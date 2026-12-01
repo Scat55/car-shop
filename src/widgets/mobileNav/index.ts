@@ -1,1 +1,1 @@
-export { MobileNav } from './mobile-nav'
+export { MobileNav } from './mobile-nav';
