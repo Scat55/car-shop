@@ -12,7 +12,15 @@ export const authApi = baseApi.injectEndpoints({
         body: { phone },
       }),
     }),
+
+    loginUser: builder.mutation({
+      query: ({ code, phone }) => ({
+        url: 'auth/sign-in',
+        method: 'POST',
+        body: { code, phone },
+      }),
+    }),
   }),
 });
 
-export const { useSendOtpMutation } = authApi;
+export const { useSendOtpMutation, useLoginUserMutation } = authApi;

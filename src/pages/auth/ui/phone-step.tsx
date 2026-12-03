@@ -29,7 +29,7 @@ export default function PhoneStep({
   return (
     <form
       onSubmit={login}
-      className="mx-auto mt-12 flex w-full max-w-85 flex-col gap-4"
+      className="flex flex-col w-full gap-4 mx-auto mt-12 max-w-85"
     >
       <h1 className="text-center text-[24px] leading-8 font-bold">
         Авторизация
