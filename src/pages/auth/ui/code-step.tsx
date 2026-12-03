@@ -2,11 +2,13 @@ import { useLoginUserMutation, useSendOtpMutation, setUser } from '@/entities/us
 import { useAppDispatch } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 export default function CodeStep({ phone }: { phone: string }) {
   const [code, setCode] = useState('');
+  const [timer, setTimer] = useState(0);
+
   const [loginUser, { isError: isLoginError, error: loginError }] = useLoginUserMutation();
   const dispatch = useAppDispatch();
 
@@ -22,15 +24,28 @@ export default function CodeStep({ phone }: { phone: string }) {
       localStorage.setItem('token', JSON.stringify(sessionUser.token));
       navigate('/profile', { replace: true });
     } catch (e) {
-      console.warn(e);
+      console.error(e);
     }
   };
 
   const sendCode = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    await sendOtp({ phone });
-    setCode('');
+    try {
+      await sendOtp({ phone }).unwrap();
+      setTimer(60);
+      setCode('');
+    } catch (e) {
+      console.error(e);
+    }
   };
+
+  useEffect(() => {
+    if (timer <= 0) return;
+    const timeout = setTimeout(() => {
+      setTimer((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearTimeout(timeout);
+  }, [timer]);
 
   return (
     <form onSubmit={(event) => login(event)} className="mx-auto mt-12 flex w-full max-w-85 flex-col gap-4">
@@ -50,15 +65,19 @@ export default function CodeStep({ phone }: { phone: string }) {
         </span>
       )}
 
-      <Button variant="ghost" onClick={sendCode} className="text-[14px]">
-        Отправить код повторно
-      </Button>
+      {timer > 0 ? (
+        <span className="text-center">Отправить код повторно через {timer} сек</span>
+      ) : (
+        <Button variant="ghost" onClick={sendCode} className="text-[14px]">
+          Отправить код повторно
+        </Button>
+      )}
 
       <span className="text-[14px] leading-5.5 text-gray">
         Указанный OTP-код не является действительным и используется только в рамках тестового проекта. Ознакомиться с
         ним можно на{' '}
         <a className="underline" href="https://juniorsbootcamp.ru/api/v1/otps" target="_blank">
-          странице с отп кодами.
+          странице <br /> с отп кодами.
         </a>
       </span>
     </form>
