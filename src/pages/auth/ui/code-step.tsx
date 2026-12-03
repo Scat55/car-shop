@@ -1,4 +1,5 @@
-import { useLoginUserMutation, useSendOtpMutation } from '@/entities/user/api';
+import { useLoginUserMutation, useSendOtpMutation, setUser } from '@/entities/user';
+import { useAppDispatch } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { useState } from 'react';
@@ -7,15 +8,18 @@ import { useNavigate } from 'react-router';
 export default function CodeStep({ phone }: { phone: string }) {
   const [code, setCode] = useState('');
   const [loginUser, { isError: isLoginError, error: loginError }] = useLoginUserMutation();
+  const dispatch = useAppDispatch();
 
   const [sendOtp] = useSendOtpMutation();
+
   const navigate = useNavigate();
 
   const login = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       const sessionUser = await loginUser({ code, phone }).unwrap();
-      localStorage.setItem('user', JSON.stringify(sessionUser.user));
+      dispatch(setUser(sessionUser.user));
+      localStorage.setItem('token', JSON.stringify(sessionUser.token));
       navigate('/profile', { replace: true });
     } catch (e) {
       console.warn(e);
@@ -53,7 +57,7 @@ export default function CodeStep({ phone }: { phone: string }) {
       <span className="text-[14px] leading-5.5 text-gray">
         Указанный OTP-код не является действительным и используется только в рамках тестового проекта. Ознакомиться с
         ним можно на{' '}
-        <a className="underline" href="https://juniorsbootcamp.ru/api/otps" target="_blank">
+        <a className="underline" href="https://juniorsbootcamp.ru/api/v1/otps" target="_blank">
           странице с отп кодами.
         </a>
       </span>

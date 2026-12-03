@@ -7,7 +7,7 @@ export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     sendOtp: builder.mutation<SendOtpResponse, SendOtpArgs>({
       query: ({ phone }) => ({
-        url: 'otps/otp',
+        url: 'auth/otp',
         method: 'POST',
         body: { phone },
       }),
@@ -15,7 +15,7 @@ export const authApi = baseApi.injectEndpoints({
 
     loginUser: builder.mutation({
       query: ({ code, phone }) => ({
-        url: 'auth/sign-in',
+        url: 'users/signin',
         method: 'POST',
         body: { code, phone },
       }),

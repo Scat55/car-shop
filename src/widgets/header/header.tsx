@@ -1,9 +1,17 @@
+import { clearUser, selectUser } from '@/entities/user';
+import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/Icon';
 import { Link, useNavigate } from 'react-router';
 
 export function Header() {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectUser);
+
+  const logout = async () => {
+    dispatch(clearUser());
+  };
 
   return (
     <header className="mt-5 hidden items-center justify-between rounded-full bg-background px-3 py-3 lg:flex lg:py-5">
@@ -16,12 +24,14 @@ export function Header() {
           <Button variant="ghost" size="icon" aria-label="История">
             <Icon name="history" />
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Профиль">
-            <Icon name="profile" />
-          </Button>
+          {user && (
+            <Button variant="ghost" size="icon" aria-label="Профиль">
+              <Icon name="profile" />
+            </Button>
+          )}
         </div>
-        <Button onClick={() => navigate('/auth')} variant="light">
-          Войти
+        <Button variant="light" onClick={user ? () => logout() : () => navigate('/auth')}>
+          {user ? 'Выйти' : 'Войти'}
         </Button>
       </div>
     </header>
