@@ -29,6 +29,7 @@ export function CatalogList() {
           return (
             <li key={item.id}>
               <CatalogItem
+                id={item.id}
                 name={item.name}
                 transmission={item.transmission}
                 price={item.price}

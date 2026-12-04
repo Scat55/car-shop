@@ -12,7 +12,7 @@ export function AppRouter() {
       <Route element={<Layout />}>
         <Route path="/" element={<Navigate to="/catalog" replace />} />
         <Route path="/catalog" element={<CatalogPage />} />
-        <Route path="/cars/:id" element={<CarPage />} />
+        <Route path="/car/:id" element={<CarPage />} />
       </Route>
       <Route
         path="/auth"
