@@ -27,3 +27,4 @@ docs/*
 *.sln
 *.sw?
 .env
+.cursor/*

@@ -2,7 +2,7 @@ import { Auth } from './auth';
 import { Icon } from '@/shared/ui/Icon';
 import { formatPhone } from '@/shared/lib/format-phone';
 import PhoneStep from './phone-step';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import CodeStep from './code-step';
 import { useNavigate } from 'react-router';
 
@@ -11,17 +11,17 @@ export function AuthPage() {
 
   const navigate = useNavigate();
 
-  const backStep = useCallback(() => {
+  const backStep = () => {
     if (step === 'code') {
       setStep('phone');
     } else {
       navigate('..', { relative: 'path' });
     }
-  }, [step, navigate]);
+  };
 
-  const onContinue = useCallback(() => {
+  const onContinue = () => {
     setStep('code');
-  }, []);
+  };
 
   return (
     <div className="flex items-center justify-center">
