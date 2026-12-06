@@ -1,6 +1,22 @@
 {
+  "brand": "Leasing",
+  "sec": "sec",
   "auth": {
-    "Login": "Login",
-    "Logout": "Logout"
+    "title": "Authorization",
+    "enterPhoneText": "Enter your phone number to log in to your profile.",
+    "login": "Login",
+    "logout": "Logout",
+    "phoneError": "The code could not be sent. Please try again.",
+    "verificationCode": "Verification code",
+    "enterCode": "A verification code has been sent to the number you provided.",
+    "codeError": "Failed to log in",
+    "retryCode": "Send the code again in",
+    "retryCodeAction": "Send the code again",
+    "codeHelpers": "The specified OTP code is not valid and is used only within the framework of the test project. You can familiarize yourself with it at",
+    "codeHelpersPage": "page",
+    "codeHelpersLink": "with OTP codes."
+  },
+  "errors": {
+    "INCORRECT_OTP_CODE": "Incorrect OTP code"
   }
 }

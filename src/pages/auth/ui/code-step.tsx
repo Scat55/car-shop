@@ -1,7 +1,9 @@
 import { useLoginUserMutation, useSendOtpMutation, setUser } from '@/entities/user';
+import { getErrorMessage } from '@/shared/lib';
 import { useAppDispatch } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
+import { t } from 'i18next';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
@@ -49,35 +51,36 @@ export default function CodeStep({ phone }: { phone: string }) {
 
   return (
     <form onSubmit={(event) => login(event)} className="mx-auto mt-12 flex w-full max-w-85 flex-col gap-4">
-      <h1 className="text-center text-[24px] leading-8 font-bold">Проверочный код</h1>
-      <span className="text-[16px] leading-6 text-dark">На указанный вами номер был отправлен проверочный код</span>
+      <h1 className="text-center text-[24px] leading-8 font-bold">{t('auth.verificationCode')}</h1>
+      <span className="text-[16px] leading-6 text-dark">{t('auth.enterCode')}</span>
 
-      <Input placeholder="Проверочный код" value={code} onChange={(event) => setCode(event.target.value)} />
+      <Input placeholder={t('auth.verificationCode')} value={code} onChange={(event) => setCode(event.target.value)} />
       <Button type="submit" className="text-[14px]" disabled={code.length < 6}>
-        Войти
+        {t('auth.login')}
       </Button>
 
       {isLoginError && (
         <span className="text-[14px] text-red-500">
           {'data' in loginError && loginError.data && typeof loginError.data === 'object' && 'reason' in loginError.data
-            ? String(loginError.data.reason)
-            : 'Не удалось войти'}
+            ? getErrorMessage(loginError, t)
+            : t('auth.codeError')}
         </span>
       )}
 
       {timer > 0 ? (
-        <span className="text-center">Отправить код повторно через {timer} сек</span>
+        <span className="text-center">
+          {t('auth.retryCode')} {timer} {t('sec')}
+        </span>
       ) : (
         <Button variant="ghost" onClick={sendCode} className="text-[14px]">
-          Отправить код повторно
+          {t('auth.retryCodeAction')}
         </Button>
       )}
 
       <span className="text-[14px] leading-5.5 text-gray">
-        Указанный OTP-код не является действительным и используется только в рамках тестового проекта. Ознакомиться с
-        ним можно на{' '}
+        {t('auth.codeHelpers')}{' '}
         <a className="underline" href="https://juniorsbootcamp.ru/api/v1/otps" target="_blank">
-          странице <br /> с отп кодами.
+          {t('auth.codeHelpersPage')} <br /> {t('auth.codeHelpersLink')}
         </a>
       </span>
     </form>
