@@ -2,9 +2,12 @@ import { clearUser, selectUser } from '@/entities/user';
 import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/Icon';
+
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 
 export function Header() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const user = useAppSelector(selectUser);
@@ -31,7 +34,7 @@ export function Header() {
           )}
         </div>
         <Button variant="light" onClick={user ? () => logout() : () => navigate('/auth')}>
-          {user ? 'Выйти' : 'Войти'}
+          {user ? t('auth.Logout') : t('auth.Login')}
         </Button>
       </div>
     </header>
