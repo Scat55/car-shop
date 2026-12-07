@@ -1,6 +1,10 @@
 {
   "brand": "Leasing",
-  "sec": "sec",
+  "units": {
+    "sec": "sec",
+    "days": "days",
+    "for": "for"
+  },
   "auth": {
     "title": "Authorization",
     "enterPhoneText": "Enter your phone number to log in to your profile.",
@@ -18,5 +22,19 @@
   },
   "errors": {
     "INCORRECT_OTP_CODE": "Incorrect OTP code"
+  },
+  "catalog": {
+    "cars": {
+      "gardenWheelbarrow": "Garden Wheelbarrow",
+      "washer": "Washer",
+      "wheelchair": "Wheelchair",
+      "cart": "Cart"
+    },
+    "transmission": {
+      "automatic": "Automatic",
+      "manual": "Manual"
+    },
+    "more": "More detailed",
+    "showMore": "Show more"
   }
 }

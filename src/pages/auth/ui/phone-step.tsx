@@ -1,7 +1,7 @@
 import { useSendOtpMutation } from '@/entities/user/';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
-import { t } from 'i18next';
+import { useTranslation } from 'react-i18next';
 
 export default function PhoneStep({
   phone,
@@ -15,6 +15,7 @@ export default function PhoneStep({
   onContinue: () => void;
 }) {
   const [sendOtp, { isLoading, isError }] = useSendOtpMutation();
+  const { t } = useTranslation();
 
   const login = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

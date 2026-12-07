@@ -3,13 +3,14 @@ import { getErrorMessage } from '@/shared/lib';
 import { useAppDispatch } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
-import { t } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 export default function CodeStep({ phone }: { phone: string }) {
   const [code, setCode] = useState('');
   const [timer, setTimer] = useState(0);
+  const { t } = useTranslation();
 
   const [loginUser, { isError: isLoginError, error: loginError }] = useLoginUserMutation();
   const dispatch = useAppDispatch();
@@ -69,7 +70,7 @@ export default function CodeStep({ phone }: { phone: string }) {
 
       {timer > 0 ? (
         <span className="text-center">
-          {t('auth.retryCode')} {timer} {t('sec')}
+          {t('auth.retryCode')} {timer} {t('units.sec')}
         </span>
       ) : (
         <Button variant="ghost" onClick={sendCode} className="text-[14px]">

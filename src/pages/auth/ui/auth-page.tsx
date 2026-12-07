@@ -5,11 +5,11 @@ import PhoneStep from './phone-step';
 import { useState } from 'react';
 import CodeStep from './code-step';
 import { useNavigate } from 'react-router';
-import { t } from 'i18next';
+import { useTranslation } from 'react-i18next';
 
 export function AuthPage() {
   const [step, setStep] = useState<'phone' | 'code'>('phone');
-
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const backStep = () => {

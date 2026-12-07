@@ -6,6 +6,9 @@ export const baseApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl,
     prepareHeaders: (headers) => {
+      const language = localStorage.getItem('i18nextLng') || 'ru-RU';
+      headers.set('Accept-Language', language);
+
       const token = localStorage.getItem('token');
       if (token) {
         headers.set('Authorization', `Bearer ${token}`);

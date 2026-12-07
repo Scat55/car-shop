@@ -2,6 +2,7 @@ import { catalogApi } from '@/entities/catalog';
 import { CatalogItem } from '@/entities/catalog/';
 import { Button } from '@/shared/ui/button';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 function mediaUrl(path: string) {
   if (path.startsWith('http')) return path;
@@ -13,7 +14,7 @@ const PAGE_LIMIT = 8;
 export function CatalogList() {
   const [page, setPage] = useState(1);
   const { data, isFetching } = catalogApi.useGetCarsQuery({ limit: PAGE_LIMIT, page });
-
+  const { t } = useTranslation();
   const showMoreCars = () => {
     setPage((page) => page + 1);
   };
@@ -42,7 +43,7 @@ export function CatalogList() {
       <div className="mt-10 flex items-center justify-center">
         {canShowMore && (
           <Button disabled={isFetching} onClick={showMoreCars} className="px-10 text-[14px]" variant="ghost">
-            Показать еще
+            {t('catalog.showMore')}
           </Button>
         )}
       </div>
