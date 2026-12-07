@@ -1,6 +1,7 @@
 import { Icon } from '@/shared/ui/Icon';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { SwitchLang } from '@/shared/ui/switch-lang';
 
 const FOOTER_LINKS = [
   {
@@ -61,6 +62,11 @@ export function Footer() {
           <span>{t('footer.privacyPolicy')}</span>
           <span>{t('footer.termsOfUse')}</span>
         </div>
+      </div>
+
+      <div className="flex justify-end">
+        {' '}
+        <SwitchLang />
       </div>
     </footer>
   );
