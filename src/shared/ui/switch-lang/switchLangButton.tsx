@@ -11,7 +11,7 @@ export function SwitchLangButton() {
   const currentLanguage = i18n.resolvedLanguage?.split('-')[0];
 
   return (
-    <div className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white p-2">
+    <div className="inline-flex items-center gap-2 rounded-2xl border-2 border-primary bg-light p-2">
       {LOCALES.map((local) => (
         <Button
           variant={currentLanguage === local.value ? 'primary' : 'light'}

@@ -58,15 +58,16 @@ export function Footer() {
         ))}
       </div>
       <div className="mt-12.25">
-        <div className="flex flex-col gap-4 text-[14px] leading-5.5 text-[#1E3A8A] opacity-60 lg:flex-row lg:items-center lg:gap-22">
-          <span>{t('footer.privacyPolicy')}</span>
-          <span>{t('footer.termsOfUse')}</span>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-22">
+          <div className="flex flex-col gap-4 text-[14px] leading-5.5 text-[#1E3A8A] opacity-60 lg:flex-row lg:items-center lg:gap-22">
+            <span>{t('footer.privacyPolicy')}</span>
+            <span>{t('footer.termsOfUse')}</span>
+          </div>
+          <div>
+            {' '}
+            <SwitchLang />
+          </div>
         </div>
-      </div>
-
-      <div className="flex justify-end">
-        {' '}
-        <SwitchLang />
       </div>
     </footer>
   );
