@@ -36,5 +36,23 @@
     },
     "more": "More detailed",
     "showMore": "Show more"
+  },
+  "footer": {
+    "title": {
+      "mainPage": "Main Page",
+      "contact us": "Contact us",
+      "rentCarAllClass": "Rent Car All Class"
+    },
+    "rentCar": "Rent Car",
+    "leftHandDrive": "Left-Hand Drive",
+    "rightHandDrive": "Right-Hand Drive",
+    "automatic": "Automatic",
+    "manual": "Manual",
+    "customerSupport": "Customer Support",
+    "writeUsEmail": "Write us an email",
+    "feedback": "Feedback",
+    "contacts": "Contacts",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms of Use"
   }
 }

@@ -36,5 +36,25 @@
     },
     "more": "Подробнее",
     "showMore": "Показать еще"
+  },
+
+  "footer": {
+    "title": {
+      "mainPage": "Главная",
+      "contact us": "Связаться с нами",
+      "rentCarAllClass": "Аренда машин всех классов"
+    },
+    "rentCar": "Аренда машин",
+    "leftHandDrive": "Леворульные машины",
+    "rightHandDrive": "Праворульные машины",
+    "automatic": "Автомат",
+    "manual": "Механика",
+    "customerSupport": "Поддержка клиентов",
+    "writeUsEmail": "Написать нам на почту",
+
+    "feedback": "Обратная связь",
+    "contacts": "Контакты",
+    "privacyPolicy": "Политика конфиденциальности",
+    "termsOfUse": "Условия использования"
   }
 }
