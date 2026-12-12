@@ -36,16 +36,19 @@ type CatalogResult = {
 };
 export const catalogApi = baseApi.injectEndpoints({
   endpoints: (create) => ({
-    getCars: create.query<CatalogResult, { limit: number; page: number }>({
-      query: ({ limit, page }) => ({
+    getCars: create.query<CatalogResult, { limit: number; page: number, brand?: string }>({
+      query: ({ limit, page, brand }) => ({
         url: 'cars/info',
-        params: { limit, page },
+        params: { limit, page, brand },
       }),
       transformResponse: (res: unknown): CatalogResult => {
         const parsed = catalogResponseSchema.parse(res);
         return { cars: parsed.data, meta: parsed.meta };
       },
-      serializeQueryArgs: ({ endpointName, queryArgs }) => `${endpointName}-${queryArgs.limit}`,
+      serializeQueryArgs: ({ endpointName, queryArgs }) => {
+        const rest = { ...queryArgs, page: undefined };
+        return `${endpointName}-${JSON.stringify(rest)}`;
+      },
       merge: (current, incoming) => {
         if (incoming.meta.page === 1) {
           current.cars = incoming.cars;
@@ -54,7 +57,7 @@ export const catalogApi = baseApi.injectEndpoints({
         }
         current.meta = incoming.meta;
       },
-      forceRefetch: ({ currentArg, previousArg }) => currentArg?.page !== previousArg?.page,
+      forceRefetch: ({ currentArg, previousArg }) => currentArg?.page !== previousArg?.page || currentArg?.brand !== previousArg?.brand,
     }),
   }),
   overrideExisting: true,

@@ -35,7 +35,14 @@
       "manual": "Manual"
     },
     "more": "More detailed",
-    "showMore": "Show more"
+    "showMore": "Show more",
+    "showCars": "Show cars",
+    "brand": "Brand",
+    "modelCar": "Car Model",
+    "filters": "Filters",
+    "search": "Search",
+    "resetFilters": "Reset filters",
+    "chooseBrand": "Choose a brand"
   },
   "footer": {
     "title": {

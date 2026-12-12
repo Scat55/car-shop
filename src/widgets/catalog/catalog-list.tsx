@@ -11,9 +11,9 @@ function mediaUrl(path: string) {
 
 const PAGE_LIMIT = 8;
 
-export function CatalogList() {
+export function CatalogList({ brand }: { brand: string }) {
   const [page, setPage] = useState(1);
-  const { data, isFetching } = catalogApi.useGetCarsQuery({ limit: PAGE_LIMIT, page });
+  const { data, isFetching } = catalogApi.useGetCarsQuery({ limit: PAGE_LIMIT, page, ...(brand ? { brand } : {}) });
   const { t } = useTranslation();
   const showMoreCars = () => {
     setPage((page) => page + 1);
@@ -24,21 +24,25 @@ export function CatalogList() {
   return (
     <div className="mt-10">
       <ul className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {data?.cars.map((item) => {
-          const cover = item.media.find((m) => m.isCover) ?? item.media[0];
-          if (!cover) return null;
-          return (
-            <li key={item.id}>
-              <CatalogItem
-                id={item.id}
-                name={item.name}
-                transmission={item.transmission}
-                price={item.price}
-                url={mediaUrl(cover.url)}
-              />
-            </li>
-          );
-        })}
+        {data?.cars.length ? (
+          data?.cars.map((item) => {
+            const cover = item.media.find((m) => m.isCover) ?? item.media[0];
+            if (!cover) return null;
+            return (
+              <li key={item.id}>
+                <CatalogItem
+                  id={item.id}
+                  name={item.name}
+                  transmission={item.transmission}
+                  price={item.price}
+                  url={mediaUrl(cover.url)}
+                />
+              </li>
+            );
+          })
+        ) : (
+          <p>Ничего не найдено</p>
+        )}
       </ul>
       <div className="mt-10 flex items-center justify-center">
         {canShowMore && (

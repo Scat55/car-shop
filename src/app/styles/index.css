@@ -23,3 +23,24 @@
   --color-gray: #969696;
   --color-background: #fbfbfb;
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-new(.filter-enter) {
+  animation: filter-slide-in 300ms ease-out both;
+}
+::view-transition-old(.filter-exit) {
+  animation: filter-slide-out 300ms ease-out both;
+}
+@keyframes filter-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes filter-slide-out {
+  to {
+    transform: translateX(100%);
+  }
+}

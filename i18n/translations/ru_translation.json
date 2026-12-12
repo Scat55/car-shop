@@ -35,7 +35,14 @@
       "manual": "Механика"
     },
     "more": "Подробнее",
-    "showMore": "Показать еще"
+    "showMore": "Показать еще",
+    "showCars": "Показать машины",
+    "brand": "Марка",
+    "modelCar": "Марка машины",
+    "filters": "Фильтры",
+    "search": "Поиск",
+    "resetFilters": "Сбросить фильтры",
+    "chooseBrand": "Выберите марку"
   },
 
   "footer": {

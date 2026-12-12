@@ -5,20 +5,11 @@ type InputProps = ComponentProps<'input'> & {
   invalid?: boolean;
 };
 
-const baseClass = `w-85 rounded-full border-2 border-[#B7B7B7] px-4 py-2 text-dark placeholder:text-[#B7B7B7] 
+const baseClass = `w-full rounded-full border-2 border-[#B7B7B7] px-4 py-2 text-dark placeholder:text-[#B7B7B7] 
   focus:border-primary disabled:cursor-not-allowed disabled:border-gray disabled:text-gray 
   aria-invalid:border-red-500 invalid:border-red-500`;
 
-export function Input({
-  ref,
-  className,
-  mask,
-  onChange,
-  invalid,
-  value,
-  type = 'text',
-  ...props
-}: InputProps) {
+export function Input({ ref, className, mask, onChange, invalid, value, type = 'text', ...props }: InputProps) {
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     if (mask) {
       event.target.value = mask(event.target.value);
