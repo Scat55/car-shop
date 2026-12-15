@@ -6,6 +6,7 @@ export type CatalogFilters = {
   transmission: string;
   priceFrom: number | null;
   priceTo: number | null;
+  bodyType: string[]
 };
 
 export const emptyFilters: CatalogFilters = {
@@ -14,9 +15,10 @@ export const emptyFilters: CatalogFilters = {
   transmission: '',
   priceFrom: null,
   priceTo: null,
+  bodyType: []
 };
 
-const initialState = { filters: emptyFilters, brands: [] as string[] };
+const initialState = { filters: emptyFilters, brands: [] as string[], bodyType: [] as string[] };
 
 function resetFilter<K extends keyof CatalogFilters>(filters: CatalogFilters, key: K) {
   filters[key] = emptyFilters[key];
@@ -28,10 +30,14 @@ export const catalogSlice = createSlice({
   selectors: {
     selectFilters: (state) => state.filters,
     selectBrands: (state) => state.brands,
+    selectBodyType: (state) => state.bodyType
   },
   reducers: {
     setBrands(state, action: PayloadAction<string[]>) {
       state.brands = action.payload;
+    },
+    setBodyTypes(state, action: PayloadAction<string[]>) {
+      state.bodyType = action.payload;
     },
     setFilters(state, action: PayloadAction<CatalogFilters>) {
       state.filters = action.payload;
@@ -45,5 +51,5 @@ export const catalogSlice = createSlice({
   },
 });
 
-export const { selectFilters, selectBrands } = catalogSlice.selectors
-export const { setBrands, setFilters, clearFilters, clearFilter } = catalogSlice.actions;
+export const { selectFilters, selectBrands, selectBodyType } = catalogSlice.selectors
+export const { setBrands, setBodyTypes, setFilters, clearFilters, clearFilter } = catalogSlice.actions;

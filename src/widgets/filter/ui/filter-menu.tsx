@@ -4,6 +4,7 @@ import {
   setFilters,
   selectBrands,
   selectFilters,
+  selectBodyType,
 } from '@/entities/catalog/model/catalog.slice';
 import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
@@ -16,6 +17,7 @@ export function FilterMenu({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const brands = useAppSelector(selectBrands);
+  const bodyType = useAppSelector(selectBodyType);
   const applied = useAppSelector(selectFilters);
   const [draft, setDraft] = useState(applied);
 
@@ -30,7 +32,7 @@ export function FilterMenu({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="filters-title"
-      className="m ax-h-[90vh] fixed inset-x-0 bottom-0 z-30 flex w-full flex-col overflow-hidden rounded-t-2xl bg-light p-6 lg:inset-y-0 lg:right-0 lg:left-auto lg:m-3 lg:max-h-none lg:max-w-md lg:overflow-visible lg:rounded-2xl"
+      className="fixed inset-x-0 bottom-0 z-30 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-2xl bg-light p-6 lg:inset-y-0 lg:right-0 lg:left-auto lg:m-3 lg:max-h-none lg:max-w-md lg:overflow-visible lg:rounded-2xl"
     >
       <div className="mb-6 flex items-center justify-between">
         <h2 id="filters-title" className="text-[20px] font-bold">
@@ -50,6 +52,17 @@ export function FilterMenu({ onClose }: { onClose: () => void }) {
               options={brands.map((item) => ({ value: item, label: item.charAt(0).toUpperCase() + item.slice(1) }))}
               value={draft.brand}
               onChange={(brand) => setDraft({ ...draft, brand })}
+            />
+            <Select
+              multiple
+              label="Тип кузова"
+              placeholder="Тип кузова"
+              options={bodyType.map((item) => ({
+                value: item,
+                label: item.charAt(0).toUpperCase() + item.slice(1),
+              }))}
+              value={draft.bodyType}
+              onChange={(bodyType) => setDraft({ ...draft, bodyType })}
             />
           </div>
         </div>

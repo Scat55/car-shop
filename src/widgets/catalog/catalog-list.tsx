@@ -1,6 +1,6 @@
 import { catalogApi } from '@/entities/catalog';
 import { CatalogItem } from '@/entities/catalog/';
-import { setBrands, type CatalogFilters } from '@/entities/catalog/model/catalog.slice';
+import { setBodyTypes, setBrands, type CatalogFilters } from '@/entities/catalog/model/catalog.slice';
 import { useAppDispatch } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { useEffect, useState } from 'react';
@@ -22,6 +22,7 @@ export function CatalogList({ filters }: { filters: CatalogFilters }) {
     limit: PAGE_LIMIT,
     page,
     ...(filters.brand.length ? { brand: filters.brand } : {}),
+    ...(filters.bodyType.length ? { bodyType: filters.bodyType } : {}),
   });
   const { data: allCars } = catalogApi.useGetCarsQuery({ limit: 100, page: 1 });
 
@@ -34,6 +35,7 @@ export function CatalogList({ filters }: { filters: CatalogFilters }) {
   useEffect(() => {
     if (!allCars) return;
     dispatch(setBrands([...new Set(allCars.cars.map((car) => car.brand))]));
+    dispatch(setBodyTypes([...new Set(allCars.cars.map((car) => car.bodyType))]));
   }, [allCars, dispatch]);
 
   return (
