@@ -5,7 +5,7 @@ import {
   selectBrands,
   selectFilters,
   selectBodyType,
-} from '@/entities/catalog/model/catalog.slice';
+} from '@/entities/catalog/';
 import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/Icon';

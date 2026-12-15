@@ -6,7 +6,7 @@ import { startTransition, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ViewTransition } from 'react';
 import { useAppSelector } from '@/shared/store';
-import { selectFilters } from '@/entities/catalog/model/catalog.slice';
+import { selectFilters } from '@/entities/catalog';
 
 export function CatalogPage() {
   const { t } = useTranslation();
