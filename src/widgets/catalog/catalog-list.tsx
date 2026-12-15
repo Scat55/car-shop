@@ -1,7 +1,9 @@
 import { catalogApi } from '@/entities/catalog';
 import { CatalogItem } from '@/entities/catalog/';
+import { setBrands, type CatalogFilters } from '@/entities/catalog/model/catalog.slice';
+import { useAppDispatch } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 function mediaUrl(path: string) {
@@ -11,15 +13,28 @@ function mediaUrl(path: string) {
 
 const PAGE_LIMIT = 8;
 
-export function CatalogList({ brand }: { brand: string }) {
+export function CatalogList({ filters }: { filters: CatalogFilters }) {
   const [page, setPage] = useState(1);
-  const { data, isFetching } = catalogApi.useGetCarsQuery({ limit: PAGE_LIMIT, page, ...(brand ? { brand } : {}) });
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+
+  const { data, isFetching } = catalogApi.useGetCarsQuery({
+    limit: PAGE_LIMIT,
+    page,
+    ...(filters.brand.length ? { brand: filters.brand } : {}),
+  });
+  const { data: allCars } = catalogApi.useGetCarsQuery({ limit: 100, page: 1 });
+
   const showMoreCars = () => {
     setPage((page) => page + 1);
   };
 
   const canShowMore = data != null && data.meta.page < data.meta.totalPages;
+
+  useEffect(() => {
+    if (!allCars) return;
+    dispatch(setBrands([...new Set(allCars.cars.map((car) => car.brand))]));
+  }, [allCars, dispatch]);
 
   return (
     <div className="mt-10">

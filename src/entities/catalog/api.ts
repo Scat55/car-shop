@@ -36,11 +36,12 @@ type CatalogResult = {
 };
 export const catalogApi = baseApi.injectEndpoints({
   endpoints: (create) => ({
-    getCars: create.query<CatalogResult, { limit: number; page: number, brand?: string }>({
-      query: ({ limit, page, brand }) => ({
-        url: 'cars/info',
-        params: { limit, page, brand },
-      }),
+    getCars: create.query<CatalogResult, { limit: number; page: number, brand?: string[] }>({
+      query: ({ limit, page, brand }) => {
+        const params = new URLSearchParams({ limit: String(limit), page: String(page) });
+        brand?.forEach((item) => params.append('brand', item));
+        return { url: 'cars/info', params };
+      },
       transformResponse: (res: unknown): CatalogResult => {
         const parsed = catalogResponseSchema.parse(res);
         return { cars: parsed.data, meta: parsed.meta };

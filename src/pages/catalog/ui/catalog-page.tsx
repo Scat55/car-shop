@@ -5,10 +5,13 @@ import { InputSearch, FilterMenu } from '@/widgets/filter';
 import { startTransition, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ViewTransition } from 'react';
+import { useAppSelector } from '@/shared/store';
+import { selectFilters } from '@/entities/catalog/model/catalog.slice';
 
 export function CatalogPage() {
   const { t } = useTranslation();
   const [brand, setBrand] = useState('');
+  const filters = useAppSelector(selectFilters);
   const [inputValue, setInputValue] = useState('');
   const [showFilterMenu, setShowFilterMenu] = useState(false);
   const closeFilters = () => {
@@ -25,7 +28,7 @@ export function CatalogPage() {
         className="flex w-full items-center gap-4"
       >
         <InputSearch
-          value={inputValue}
+          value={brand}
           onChange={(value) => {
             setInputValue(value);
             if (!value.trim()) setBrand('');
@@ -48,7 +51,7 @@ export function CatalogPage() {
           <Icon name="filter-button" />
         </Button>
       </form>
-      <CatalogList brand={brand} />
+      <CatalogList filters={filters} />
       {showFilterMenu && (
         <ViewTransition enter="auto" exit="auto">
           <button
@@ -61,13 +64,7 @@ export function CatalogPage() {
       )}
       {showFilterMenu && (
         <ViewTransition enter="filter-enter" exit="filter-exit">
-          <FilterMenu
-            onApply={(value) => {
-              setBrand(value);
-              closeFilters();
-            }}
-            onClose={closeFilters}
-          />
+          <FilterMenu onClose={closeFilters} />
         </ViewTransition>
       )}
     </div>

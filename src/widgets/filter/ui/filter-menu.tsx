@@ -1,15 +1,28 @@
+import {
+  clearFilters,
+  emptyFilters,
+  setFilters,
+  selectBrands,
+  selectFilters,
+} from '@/entities/catalog/model/catalog.slice';
+import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
+import { Icon } from '@/shared/ui/Icon';
+import { Select } from '@/shared/ui/select';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-export function FilterMenu({ onClose, onApply }: { onClose: () => void; onApply: (brand: string) => void }) {
+export function FilterMenu({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+  const brands = useAppSelector(selectBrands);
+  const applied = useAppSelector(selectFilters);
+  const [draft, setDraft] = useState(applied);
 
-  const [brand, setBrand] = useState('');
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    onApply(brand.trim());
+    dispatch(setFilters(draft));
+    onClose();
   };
 
   return (
@@ -24,18 +37,32 @@ export function FilterMenu({ onClose, onApply }: { onClose: () => void; onApply:
           {t('catalog.filters')}
         </h2>
         <Button onClick={onClose} type="button" size="icon" variant="transparent" aria-label="Закрыть">
-          ×
+          <Icon name="close" className="size-2" />
         </Button>
       </div>
       <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col gap-6">
         <div className="overflow-y-aut flex-1">
           <div className="flex flex-col gap-2">
-            <span className="text-[14px] text-[#0B0B0B]">{t('catalog.brand')}</span>
-            <Input placeholder={t('catalog.chooseBrand')} value={brand} onChange={(e) => setBrand(e.target.value)} />
+            <Select
+              multiple
+              label="Марка"
+              placeholder={t('catalog.chooseBrand')}
+              options={brands.map((item) => ({ value: item, label: item.charAt(0).toUpperCase() + item.slice(1) }))}
+              value={draft.brand}
+              onChange={(brand) => setDraft({ ...draft, brand })}
+            />
           </div>
         </div>
         <div className="flex gap-3">
-          <Button type="button" variant="light" className="flex-1 whitespace-nowrap">
+          <Button
+            type="button"
+            variant="light"
+            className="flex-1 whitespace-nowrap"
+            onClick={() => {
+              setDraft(emptyFilters);
+              dispatch(clearFilters());
+            }}
+          >
             {t('catalog.resetFilters')}
           </Button>
           <Button type="submit" className="flex-1">
