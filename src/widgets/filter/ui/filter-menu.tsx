@@ -30,7 +30,7 @@ export function FilterMenu({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="filters-title"
-      className="fixed inset-x-0 bottom-0 z-30 flex max-h-[90vh] w-full flex-col rounded-t-2xl bg-light p-6 lg:inset-y-0 lg:right-0 lg:left-auto lg:m-3 lg:max-h-none lg:max-w-md lg:rounded-2xl"
+      className="m ax-h-[90vh] fixed inset-x-0 bottom-0 z-30 flex w-full flex-col overflow-hidden rounded-t-2xl bg-light p-6 lg:inset-y-0 lg:right-0 lg:left-auto lg:m-3 lg:max-h-none lg:max-w-md lg:overflow-visible lg:rounded-2xl"
     >
       <div className="mb-6 flex items-center justify-between">
         <h2 id="filters-title" className="text-[20px] font-bold">
@@ -41,7 +41,7 @@ export function FilterMenu({ onClose }: { onClose: () => void }) {
         </Button>
       </div>
       <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col gap-6">
-        <div className="overflow-y-aut flex-1">
+        <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="flex flex-col gap-2">
             <Select
               multiple

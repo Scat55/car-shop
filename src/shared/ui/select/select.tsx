@@ -77,27 +77,28 @@ export function Select({ className, label, placeholder, value, multiple, options
           <Icon name="close" className="cursor-pointer text-[#b7b7b7]" onClick={() => clear('')} />
         )}
       </div>
-      <ul
-        role="listbox"
-        aria-hidden={!open}
-        className={`absolute z-10 mt-2 w-full origin-top rounded-2xl bg-light p-2 shadow-lg transition duration-150 ${
-          open ? 'visible scale-100 opacity-100' : 'invisible scale-95 opacity-0'
-        }`}
+      <div
+        className={`grid transition-[grid-template-rows] duration-200 ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
-        {options.map((option) => (
-          <li key={option.value}>
-            <button
-              type="button"
-              role="option"
-              aria-selected={isSelected(option.value)}
-              className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-left hover:bg-ghost ${isSelected(option.value) ? 'bg-ghost' : ''}`}
-              onClick={() => choose(option.value)}
-            >
-              <span>{option.label}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+        <ul role="listbox" aria-hidden={!open} className="overflow-hidden">
+          <div className="mt-2 rounded-2xl bg-light p-2">
+            {options.map((option) => (
+              <li key={option.value}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected(option.value)}
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-left hover:bg-ghost ${isSelected(option.value) ? 'bg-ghost' : ''}`}
+                  onClick={() => choose(option.value)}
+                >
+                  <span>{option.label}</span>
+                </button>
+              </li>
+            ))}
+          </div>
+        </ul>
+      </div>
+
       {multiple && (
         <div className="mt-2 flex flex-wrap gap-3">
           {selected.map((option) => (
