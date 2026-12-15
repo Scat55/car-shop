@@ -23,6 +23,8 @@ export function CatalogList({ filters }: { filters: CatalogFilters }) {
     page,
     ...(filters.brand.length ? { brand: filters.brand } : {}),
     ...(filters.bodyType.length ? { bodyType: filters.bodyType } : {}),
+    ...(filters.priceFrom != null ? { minPrice: filters.priceFrom } : {}),
+    ...(filters.priceTo != null ? { maxPrice: filters.priceTo } : {}),
   });
   const { data: allCars } = catalogApi.useGetCarsQuery({ limit: 100, page: 1 });
 

@@ -34,13 +34,16 @@ type CatalogResult = {
   cars: Car[];
   meta: { total: number; page: number; limit: number; totalPages: number };
 };
+
 export const catalogApi = baseApi.injectEndpoints({
   endpoints: (create) => ({
-    getCars: create.query<CatalogResult, { limit: number; page: number, brand?: string[], bodyType?: string[] }>({
-      query: ({ limit, page, brand, bodyType }) => {
-        const params = new URLSearchParams({ limit: String(limit), page: String(page) });
+    getCars: create.query<CatalogResult, { limit: number; page: number, brand?: string[], bodyType?: string[], minPrice?: number, maxPrice?: number }>({
+      query: ({ limit, page, brand, bodyType, minPrice, maxPrice }) => {
+        const params = new URLSearchParams({ limit: String(limit), page: String(page)  });
         brand?.forEach((item) => params.append('brand', item));
         bodyType?.forEach((item) => params.append('bodyType', item));
+        if (minPrice != null) params.set('minPrice', String(minPrice));
+        if (maxPrice != null) params.set('maxPrice', String(maxPrice));
         return { url: 'cars/info', params };
       },
       transformResponse: (res: unknown): CatalogResult => {

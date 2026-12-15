@@ -9,6 +9,7 @@ import {
 import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { Button } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/Icon';
+import { Input } from '@/shared/ui/input';
 import { Select } from '@/shared/ui/select';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +27,12 @@ export function FilterMenu({ onClose }: { onClose: () => void }) {
     dispatch(setFilters(draft));
     onClose();
   };
+
+  function toPrice(value: string): number | null {
+    if (value.trim() === '') return null;
+    const price = Number(value);
+    return Number.isNaN(price) ? null : price;
+  }
 
   return (
     <div
@@ -64,6 +71,20 @@ export function FilterMenu({ onClose }: { onClose: () => void }) {
               value={draft.bodyType}
               onChange={(bodyType) => setDraft({ ...draft, bodyType })}
             />
+            <div className="flex items-center justify-between gap-4">
+              <Input
+                type="number"
+                placeholder="0 рублей"
+                value={draft.priceFrom ?? ''}
+                onChange={(e) => setDraft({ ...draft, priceFrom: toPrice(e.target.value) })}
+              />
+              <Input
+                type="number"
+                placeholder="20 000 рублей"
+                value={draft.priceTo ?? ''}
+                onChange={(e) => setDraft({ ...draft, priceTo: toPrice(e.target.value) })}
+              />
+            </div>
           </div>
         </div>
         <div className="flex gap-3">
