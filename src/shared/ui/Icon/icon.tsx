@@ -6,9 +6,10 @@ type IconProps = {
   name: string;
   className?: string;
   alt?: string;
+  onClick?: () => void;
 };
 
-export function Icon({ name, className, alt }: IconProps) {
+export function Icon({ name, className, alt, onClick }: IconProps) {
   const src = `/icons/${name}.svg`;
 
   if (pictureIcons.has(name)) {
@@ -33,6 +34,7 @@ export function Icon({ name, className, alt }: IconProps) {
       aria-hidden={alt ? undefined : true}
       className={`inline-block size-6 shrink-0 bg-current ${className ?? ''}`}
       style={mask}
+      onClick={onClick}
     />
   );
 }
