@@ -30,7 +30,7 @@ export function FilterMenu({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="filters-title"
-      className="fixed inset-y-0 right-0 z-30 flex w-full max-w-md flex-col rounded-2xl bg-light p-6 lg:m-3"
+      className="fixed inset-x-0 bottom-0 z-30 flex max-h-[90vh] w-full flex-col rounded-t-2xl bg-light p-6 lg:inset-y-0 lg:right-0 lg:left-auto lg:m-3 lg:max-h-none lg:max-w-md lg:rounded-2xl"
     >
       <div className="mb-6 flex items-center justify-between">
         <h2 id="filters-title" className="text-[20px] font-bold">

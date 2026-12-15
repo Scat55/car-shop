@@ -36,11 +36,24 @@
 }
 @keyframes filter-slide-in {
   from {
-    transform: translateX(100%);
+    transform: translateY(100%);
   }
 }
 @keyframes filter-slide-out {
   to {
-    transform: translateX(100%);
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 64rem) {
+  @keyframes filter-slide-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes filter-slide-out {
+    to {
+      transform: translateX(100%);
+    }
   }
 }
